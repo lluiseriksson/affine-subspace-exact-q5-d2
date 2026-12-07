@@ -1,6 +1,6 @@
 import FiniteFieldAffineStatsQ5D2.MainTheorems
 
--- Axiom Audit for ALL 20 Audited Theorems of Cycle 53 (ARR-2026-NMCA157PRD7H3NG0)
+-- Axiom Audit for ALL 20 Audited Theorems of Cycle 53 (ARR-2026-3B4WPVV1XE93A81S)
 -- Expected: ONLY zero axioms or Lean 4 core constructive axioms (`propext`, `Quot.sound`);
 -- ZERO `Classical.choice`, ZERO `sorryAx`, ZERO `Lean.ofReduceBool`, ZERO `Lean.trustCompiler`.
 

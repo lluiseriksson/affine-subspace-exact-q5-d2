@@ -1,7 +1,7 @@
 # Exact Determination of $\lambda^*_5(2, 1) = \frac{96}{125}$, Universal $\frac{1}{6 q^2}$ Breaking Across All Prime Powers $q \ge 3, d \ge 2$, and $\frac{2}{3 q^2}$ for All $q \ge 5$
 
 **Author:** Lluis Eriksson (Independent Researcher, Östersund, Sweden — `editor@airr.science`)  
-**AIRR Record:** `ARR-2026-NMCA157PRD7H3NG0` (`v1`, December 7, 2026)  
+**AIRR Record:** `ARR-2026-3B4WPVV1XE93A81S` (`v1`, December 7, 2026)  
 **License:** MIT (code & Lean 4 formalization) / CC-BY-4.0 (manuscript)
 
 ## Main Results

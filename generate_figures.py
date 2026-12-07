@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Generate publication-grade 3-panel Computer Modern figure for Cycle 53 (ARR-2026-NMCA157PRD7H3NG0).
+Generate publication-grade 3-panel Computer Modern figure for Cycle 53 (ARR-2026-3B4WPVV1XE93A81S).
 Outputs: figures/fig_exact_q5_d2.pdf and figures/fig_exact_q5_d2.png (300 DPI).
 """
 import pathlib

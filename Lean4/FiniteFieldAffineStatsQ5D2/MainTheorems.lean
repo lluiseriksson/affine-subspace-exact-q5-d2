@@ -5,7 +5,7 @@
 # q >= 5, and Universal 1/(6 q^2) Breaking Across All Prime Powers q >= 3, d >= 2
 
 Zero-dependency constructive Lean 4.31.0 formalization (0 Mathlib, 0 sorry, 0 Classical.choice)
-for AIRR.SCIENCE paper `ARR-2026-NMCA157PRD7H3NG0` by Lluis Eriksson (2026).
+for AIRR.SCIENCE paper `ARR-2026-3B4WPVV1XE93A81S` by Lluis Eriksson (2026).
 
 All 20 audited theorems use ONLY Lean 4 core axioms (`propext`, `Quot.sound`) or zero axioms,
 audited via `#print axioms` in `AuditAxioms.lean`. All 25-step and 20-step stability grids at

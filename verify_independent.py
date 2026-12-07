@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Independent Zero-Float Cross-Verifier for AIRR.SCIENCE ARR-2026-NMCA157PRD7H3NG0 (Cycle 53).
+Independent Zero-Float Cross-Verifier for AIRR.SCIENCE ARR-2026-3B4WPVV1XE93A81S (Cycle 53).
 Independently re-derives every core algebraic, combinatorial, and dual-certificate inequality
 from scratch without importing verify_zero_float.py.
 

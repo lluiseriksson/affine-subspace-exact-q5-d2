@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Primary Zero-Float Exact Rational Verifier for AIRR.SCIENCE ARR-2026-NMCA157PRD7H3NG0 (Cycle 53):
+Primary Zero-Float Exact Rational Verifier for AIRR.SCIENCE ARR-2026-3B4WPVV1XE93A81S (Cycle 53):
   "Exact Determination of lambda*_5(2, 1) = 96/125 via K-Coset Transverse Pair-Hit &
    Cantelli-H(v) Stability at eta_0 = 328/1000, Hesse Non-Embeddability, Projective
    Tangent-Collision Slices, 2-Parallel-Plane (t, z)-Duals, Breaking 2/(3 q^2) for All

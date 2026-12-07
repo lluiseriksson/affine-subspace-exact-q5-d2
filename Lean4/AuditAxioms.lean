@@ -1,0 +1,29 @@
+import FiniteFieldAffineStatsQ5D2.MainTheorems
+
+-- Axiom Audit for ALL 20 Audited Theorems of Cycle 53 (ARR-2026-NMCA157PRD7H3NG0)
+-- Expected: ONLY zero axioms or Lean 4 core constructive axioms (`propext`, `Quot.sound`);
+-- ZERO `Classical.choice`, ZERO `sorryAx`, ZERO `Lean.ofReduceBool`, ZERO `Lean.trustCompiler`.
+
+#print axioms FiniteFieldAffineStatsQ5D2.BExpr.norm_eval
+#print axioms FiniteFieldAffineStatsQ5D2.bexpr_nonneg_of_norm
+#print axioms FiniteFieldAffineStatsQ5D2.OrderedCommRing.norm_evalR
+#print axioms FiniteFieldAffineStatsQ5D2.OrderedCommRing.bexpr_nonneg_of_normR
+
+#print axioms FiniteFieldAffineStatsQ5D2.thm1_k_coset_pairhit_identity
+#print axioms FiniteFieldAffineStatsQ5D2.thm1_p5_eta_328_c_d1_25step_grid_verified
+#print axioms FiniteFieldAffineStatsQ5D2.thm1_p5_eta_328_c_d_cantelli_hv_20step_and_l1_verified
+
+#print axioms FiniteFieldAffineStatsQ5D2.thm2_hesse_cyclotomic_ring_identity
+#print axioms FiniteFieldAffineStatsQ5D2.thm2_ag25_k9_pigeonhole_and_hesse_n1_le_16_verified
+#print axioms FiniteFieldAffineStatsQ5D2.thm2_2plane_dichotomy_ag35_k10_all_splits_verified
+#print axioms FiniteFieldAffineStatsQ5D2.thm2_2plane_dichotomy_ag34_k8_all_splits_verified
+#print axioms FiniteFieldAffineStatsQ5D2.thm2_projective_collision_slice_and_dropC53_lifts_verified
+
+#print axioms FiniteFieldAffineStatsQ5D2.thm3_pz_line_measure_quadratic_identity
+#print axioms FiniteFieldAffineStatsQ5D2.thm3_finite_n_zero_error_lfull_bound
+#print axioms FiniteFieldAffineStatsQ5D2.thm3_parabola_peak_identity
+#print axioms FiniteFieldAffineStatsQ5D2.thm3_concavity_rational_convexity_identity
+#print axioms FiniteFieldAffineStatsQ5D2.thm3_drop_jp_strictly_increasing
+#print axioms FiniteFieldAffineStatsQ5D2.thm3_q5_d2_exact_and_d3_two_thirds_verified
+#print axioms FiniteFieldAffineStatsQ5D2.thm3_q4_d2_one_sixth_and_d3_nineteen_eightieths_verified
+#print axioms FiniteFieldAffineStatsQ5D2.thm3_d2_46_of_48_settled_and_universal_one_sixth_verified

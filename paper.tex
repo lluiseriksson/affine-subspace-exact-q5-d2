@@ -1,0 +1,517 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[margin=2.4cm]{geometry}
+\usepackage[hyphens]{url}
+\usepackage[hidelinks]{hyperref}
+
+\hypersetup{
+  pdftitle={Exact Determination of lambda*5(2, 1) = 96/125 via K-Coset Transverse Pair-Hit and Cantelli-H(v) Stability at eta0 = 328/1000, Hesse Non-Embeddability, Projective Tangent-Collision Slices, 2-Parallel-Plane (t, z)-Duals, Breaking 2/(3 q*q) for All q >= 5, and Universal 1/(6 q*q) Breaking Across All Prime Powers q >= 3, d >= 2},
+  pdfauthor={Lluis Eriksson},
+  pdfsubject={Combinatorics}
+}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\Aff}{\mathrm{Aff}}
+\newcommand{\AG}{\mathrm{AG}}
+\newcommand{\PG}{\mathrm{PG}}
+
+\title{\textbf{Exact Determination of $\lambda^*_5(2, 1) = \frac{96}{125}$ via $K$-Coset Transverse Pair-Hit \& Cantelli--$H(v)$ Stability at $\eta_0 = \frac{328}{1000}$, Hesse Non-Embeddability, Projective Tangent-Collision Slices, $2$-Parallel-Plane $(t, z)$-Duals, Breaking $\frac{2}{3 q^2}$ for All $q \ge 5$, and Universal $\frac{1}{6 q^2}$ Breaking Across All $q \ge 3, d \ge 2$}}
+\author{Lluis Eriksson\\
+\small Independent Researcher, \"Ostersund, Sweden\\
+\small \texttt{editor@airr.science}}
+\date{December 7, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For a prime power $q = p^e \ge 3$ and integers $n \ge d \ge 1$, let $\lambda^*_q(n, d, 1, A)$ denote the fraction of affine $d$-flats $F \subseteq \F_q^n$ with $|F \cap A| = 1$, with asymptotic maximum $\lambda^*_q(d, 1) := \lim_{n \to \infty} \max_{A \subseteq \F_q^n} \lambda^*_q(n, d, 1, A)$ and codimension-$d$ subspace benchmark $c_q(d, 0) := \prod_{i=1}^d (1 - q^{-i})$. Prior work~\cite{ErikssonQ7_2026,ErikssonQ45_2026} established exactness $\lambda^*_q(d, 1) = c_q(d, 0)$ for \emph{all} prime powers $q \ge 7$ and all $d \ge 2$, while on the remaining frontier $q \in \{4, 5\}$ the sharpest bounds stood at $\frac{4}{7 q^2}$ ($q = 5, d = 2$), $\frac{13}{24 q^2}$ ($q = 5, d \ge 3$), $\frac{1}{7 q^2}$ ($q = 4, d = 2$, the prior universal bound across all $q \ge 3, d \ge 2$), and $\frac{3}{13 q^2}$ ($q = 4, d \ge 3$). In this paper we settle $(q, d) = (5, 2)$ \emph{completely and exactly} and advance every remaining $\{4, 5\}$ regime through four elementary mechanisms:
+\begin{enumerate}[label=\textnormal{(\arabic*)},leftmargin=1.8em,itemsep=2pt]
+  \item \emph{Global finite-$n$ stability on $\F_5^n$ lifted to $\eta_0 = \frac{328}{1000}$ (all $d \ge 2$, zero $5^{-n}$ error):} Combining the sharp spectral constant $C_5 = \frac{5}{8}$~\cite{ErikssonQ45_2026} with (a) a $K$-coset transverse pair-hit identity $\mathbf{1}[X = 1] \le X - \frac{1}{K - 1}\sum_{i \neq j} X_i X_j$ ($K = 4$, exact transverse pair probability $\frac{5^d - 1}{5(5^{d+1} - 1)} > \frac{24}{625}$) paired with a non-transverse $H(v)$ union bound ($\le \frac{r_- M}{5}$) on a $25$-step rational grid to eliminate $c = d + 1$, and (b) a $1$-dimensional $\mu$-parameterized Cantelli + $H(v)$ bound on a $20$-step rational grid to eliminate the upper $3$-bucket branch at $c = d$, lifts global finite-$n$ stability on $\F_5^n$ from $\eta_0 = \frac{3}{10}$ to $\eta_0 = \frac{328}{1000}$.
+  \item \emph{Projective Tangent-Collision Slice Theorem ($\forall q, d \ge 2$):} Second-order Bonferroni over $r'$ off-plane points using the exact tangent-multiplicity cap $M_{\mathrm{tan}} = \min(q + 1, \max(m_\ell, q - 1))$ cuts the planar slice contribution at $(5, 5, 4, r = 3, d_0 = 2)$ from $\frac{72}{155}$ to $\frac{51}{155}$ ($-29.2\%$) and lifts $\mathrm{drop}_{\mathrm{free}}(5, 8, 2)$ from $\frac{28}{155}$ to $\frac{34}{155}$ ($+21.4\%$).
+  \item \emph{Hesse non-embeddability ($\AG(2, 3) \not\hookrightarrow \AG(2, K)$ when $\mathrm{char}(K) \neq 2$ and $-3 \notin (K^*)^2$) and pigeonhole $n_4 = 1$ obstruction:} The universal ring identity $4 Q(a, x, y) = (2 a y + (a + 1) x - 2 a)^2 + 3((a - 1) x)^2$ rules out $\AG(2, 3) \hookrightarrow \AG(2, 5)$ ($-3 \equiv 2 \notin (\F_5^*)^2$), while pigeonhole eliminates $n_0 = 0, n_4 = 1$, forcing $N_1(S) \le 16$ for every line-free $9$-set in $\AG(2, 5)$ and lifting $\mathrm{drop}_{\mathrm{free}}(5, 9, 2)$ from $\frac{34}{155}$ to $\frac{38}{155}$ ($+11.8\%$).
+  \item \emph{$2$-Parallel-Plane Dichotomy and exhaustive linear $(t, z)$-duals in $\AG(3, q)$:} Non-$2$-plane sets satisfy $\le q - 3$ empty planes per parallel class (lifting Greedy-Matching JBS to $N_0 \ge 5, p_1 \le \frac{16}{31}$ at $(5, 10)$ and $N_0 \ge 3, p_1 \le \frac{61}{126}$ at $(4, 8)$), while $2$-parallel-plane sets are bounded across all $5 + 4 = 9$ splits by $1$-line linear $(t, z)$-duals using only $n_1 + 3 n_0 \le B(q, k)$, proving $N_1 \le 80$ at $(5, 10)$ and $N_1 \le 40 < \frac{122}{3}$ at $(4, 8)$ and lifting $\mathrm{drop}_{\mathrm{free}}(5, 10, 2)$ by $+29.4\%$ ($\frac{34}{155} \to \frac{44}{155}$) and $\mathrm{drop}_{\mathrm{free}}(4, 8, 2)$ by $+42.6\%$ ($\frac{47}{252} \to \frac{67}{252}$).
+  \item \emph{Exact determination of $(q, d) = (5, 2)$, breaking $\frac{2}{3 q^2}$ for all $q \ge 5$, and universal $\frac{1}{6 q^2}$ across all $q \ge 3, d \ge 2$:} Multi-piece PZ-weighted concave quadratic duals prove
+  \[
+  \begin{aligned}
+    \lambda^*_5(2, 1) &= c_5(2, 0) = \frac{96}{125}, &\qquad
+    \sup_{d \ge 3} \lambda^*_5(d, 1) &\le \frac{4}{5} - \frac{2}{3 \cdot 5^2} = \frac{11}{15}, \\
+    \lambda^*_4(2, 1) &\le \frac{3}{4} - \frac{1}{6 \cdot 4^2} = \frac{71}{96}, &\qquad
+    \sup_{d \ge 3} \lambda^*_4(d, 1) &\le \frac{3}{4} - \frac{19}{80 \cdot 4^2} = \frac{941}{1280}.
+  \end{aligned}
+  \]
+  Consequently, exactness at $d = 2$ is now settled for \emph{all} prime powers $q \ge 5$ ($46$ of $48$ prime powers in $[3, 151]$, leaving only $\{3, 4\}$ open at $d = 2$), the $\frac{2}{3 q^2}$ barrier is broken across \emph{all} $q \ge 5, d \ge 2$, and the zero-exception universal bound across \emph{all} $q \ge 3, d \ge 2$ rises from $\frac{1}{7 q^2}$ to $\frac{1}{6 q^2}$.
+\end{enumerate}
+All $20$ formally audited theorems in Table~\ref{tab:lean_audit}---covering all algebraic ring identities, the $25$-step and $20$-step rational stability grids, the polymorphic Hesse cyclotomic identity, all $9$ linear $(t, z)$-duals, the kernel-computed \texttt{dropC53} engine (\texttt{0} hardcoded tables), all four multi-piece dual certificates, and the $46/48$ $d = 2$ census---are verified in zero-dependency Lean~4.31.0 (\texttt{0 sorry}, \texttt{0 warnings}, \texttt{0 Classical.choice}), while the finite-geometry and probabilistic reductions of Theorems~1--3 are proved in the text; all computations are cross-checked by dual AST-audited zero-float stdlib Python verifiers.
+\end{abstract}
+
+% ============================================================================
+\section{Introduction and Main Results}
+\label{sec:intro}
+
+For a prime power $q = p^e \ge 3$ and integers $n \ge d \ge 1$, let $\Aff_q(n, d)$ denote the family of $d$-dimensional affine subspaces ($d$-flats) of $\F_q^n$. For $A \subseteq \F_q^n$, define
+\[
+  \lambda^*_q(n, d, 1, A) := \frac{\bigl|\{F \in \Aff_q(n, d) : |F \cap A| = 1\}\bigr|}{|\Aff_q(n, d)|},
+  \qquad
+  \lambda^*_q(d, 1) := \lim_{n \to \infty} \max_{A \subseteq \F_q^n} \lambda^*_q(n, d, 1, A).
+\]
+A codimension-$d$ affine subspace $V \subseteq \F_q^n$ achieves $\lambda^*_q(n, d, 1, V) = p_1(n, d)$, where
+\[
+  p_1(n, d) := \frac{c_q(d, 0)}{\prod_{j=0}^{d-1}(1 - q^{-(n - j)})} \longrightarrow c_q(d, 0) := \prod_{i=1}^d \bigl(1 - q^{-i}\bigr)
+  \qquad (n \to \infty).
+\]
+The Bose--Burton theorem~\cite{BoseBurton1966} yields $\lambda^*_q(d, 1) \le 1 - \frac{1}{q}$, while $c_q(2, 0) = 1 - \frac{1}{q} - \frac{q - 1}{q^3}$ sits $\frac{q - 1}{q^3}$ below $1 - \frac{1}{q}$ (in particular, $c_5(2, 0) = \frac{4}{5} - \frac{4}{125} = \frac{96}{125}$).
+
+A series of recent papers~\cite{ErikssonExact2026,ErikssonSharp2026,ErikssonClosure2026,ErikssonConic2026,ErikssonFactor1_2026,ErikssonQ13_2026,ErikssonQ9_2026,ErikssonQ8_2026,ErikssonQ7_2026,ErikssonQ45_2026} established exactness $\lambda^*_q(d, 1) = c_q(d, 0)$ for all prime powers $q \ge 7$ and all $d \ge 2$ (45 of the 48 prime powers in $[3, 151]$), leaving only $q \in \{3, 4, 5\}$ open. For $q = 3$, the ternary bound $\lambda^*_3(d, 1) \le \frac{809}{1250} = 0.6472$~\cite{ErikssonCoprime2026} already lies more than $\frac{1}{6 \cdot 3^2}$ below $\frac{2}{3}$. In~\cite{ErikssonQ45_2026}, the exact sharp constant $C_5 = \frac{5}{8}$, $\eta_0 = \frac{3}{10}$ stability on $\F_5^n$, $\eta_0 = \frac{222}{1000}$ stability on $\F_4^n$, Fano non-embeddability at $(5, 7)$, and non-planar Greedy-Matching JBS pushed $q = 5, d = 2$ to $71.4\%$ of the exact gap ($\frac{4}{7 q^2}$), broke the $\frac{1}{2 q^2}$ half-barrier for all $q \ge 5, d \ge 2$ ($\frac{13}{24 q^2}$), and lifted the zero-exception universal bound for all $q \ge 3, d \ge 2$ to $\frac{1}{7 q^2}$.
+
+In this paper we close the remaining $28.6\%$ gap at $(q, d) = (5, 2)$ completely---obtaining the \emph{exact} value $\lambda^*_5(2, 1) = c_5(2, 0) = \frac{96}{125}$---and simultaneously break the $\frac{2}{3 q^2}$ barrier across all $q \ge 5, d \ge 2$ and lift the zero-exception universal bound across all $q \ge 3, d \ge 2$ to $\frac{1}{6 q^2}$.
+
+\subsection{Statements of the Main Theorems}
+
+For nonempty $A \subseteq \F_q^n$ of density $\alpha := |A|/q^n$, define the ordered non-full pair set $B := \{(x, y) \in A^2 : x \neq y,\ \ell(x, y) \not\subseteq A\}$ (where $\ell(x, y) := \{(1 - t) x + t y : t \in \F_q\}$), the line measure $\mu_{\mathrm{line}}(A) := |\{L \in \Aff_q(n, 1) : L \subseteq A\}| / |\Aff_q(n, 1)|$, and for $v \in \F_q^n$ the translation overlap
+\[
+  p_{\mathrm{tr}}(v) := \frac{|G(v)|}{|A|},
+  \qquad
+  G(v) := \{x \in A : x + v \in A\},
+  \quad
+  H(v) := A \setminus G(v).
+\]
+By~\cite[Lemma~1(i)]{ErikssonClosure2026}, $\mu_{\mathrm{line}}(A) \ge (1 - \eta_0)\alpha^2$ implies $|B| \le \eta_0 |A|^2$ with zero $q^{-n}$ error. For $0 < \tilde{\eta} < \frac{1}{4}$, set $r_\pm(\tilde{\eta}) := \frac{1 \pm \sqrt{1 - 4\tilde{\eta}}}{2}$.
+
+\begin{theorem}[Global Finite-$n$ Stability on $\F_5^n$ at $\eta_0 = \frac{328}{1000}$ for All $d \ge 2$]
+\label{thm:stability}
+Let $n \ge d \ge 2$ and let $A \subseteq \F_5^n$ be nonempty with $\lambda^*_5(n, d, 1, A) \ge p_1(n, d)$ and $\mu_{\mathrm{line}}(A) \ge \frac{672}{1000}\alpha^2$ (i.e., $\eta_0 = \frac{328}{1000}$). Set $\tilde{\eta} := \frac{5}{8}\eta_0 = \frac{41}{200} < \frac{2}{9}$ and $W := \{v \in \F_5^n : p_{\mathrm{tr}}(v) \ge r_+(\tilde{\eta})\}$. Then:
+\begin{enumerate}[label=\textnormal{(\roman*)},leftmargin=2em,itemsep=2pt]
+  \item $W$ is an exact $\F_5$-vector subspace of codimension $c = d$ (wrong codimensions $c < d$, $c = d + 1$, and $c \ge d + 2$ are ruled out with zero $5^{-n}$ error via Markov on $F \cap V$, $K = 4$ transverse pair-hit + non-transverse $H(v)$ on a $25$-step rational grid, and $\frac{1}{25 \sigma_0}$ respectively).
+  \item Its dominant coset $V = x_1 + W$ satisfies $s := |A \setminus V|/|A| < \frac{232}{1000}$ (the upper $3$-bucket branch $s > \frac{568}{1000}$ is eliminated on a $20$-step $1\text{D}$-$\mu$ rational grid combining pairwise-independent transverse Cantelli with the non-transverse $H(v)$ bound and $p_{\mathrm{trans}}(n, d) \ge c_5(d, 0) > \frac{7603}{10000}$).
+  \item Consequently $\Delta_1(A, V) := |A \triangle V|/|V| < \frac{504}{1000} < \frac{7809}{10000} < \frac{3}{2}(2 c_5(\infty, 0) - 1)$, so $A$ is a codimension-$d$ affine subspace with $\lambda^*_5(n, d, 1, A) = p_1(n, d)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Projective Tangent-Collision Slices, Hesse Non-Embeddability, and $2$-Parallel-Plane $(t, z)$-Duals]
+\label{thm:cliffs}
+\leavevmode
+\begin{enumerate}[label=\textnormal{(\roman*)},leftmargin=2em,itemsep=2pt]
+  \item \emph{(Projective Tangent-Collision Slice Theorem)} Let $q \ge 3$, $d_0 \ge 2$, and let $S \subseteq \AG(d_0 + 1, q)$ be a non-planar $k$-subset with maximum collinearity $m \le q - 1$, meeting a $2$-plane $\Pi_0$ in $S_0 := S \cap \Pi_0$ of size $m_\ell \ge m + 1$, with $R := S \setminus \Pi_0$ of size $r := k - m_\ell \ge 1$. Let $\mathcal{T}_1$ be the set of $N_1(S_0)$ tangent lines of $S_0$ in $\Pi_0$, and set $M_{\mathrm{tan}} := \min(q + 1, \max(m_\ell, q - 1))$. Then every point of the projective closure $\overline{\Pi_0}$ lies on at most $M_{\mathrm{tan}}$ closures $\overline{T}$ ($T \in \mathcal{T}_1$), and the fraction $\mathrm{s0\_slice}$ of $d_0$-flats $H \subseteq \AG(d_0 + 1, q)$ with $H \neq \Pi_0$, $|H \cap S_0| = 1$, and $H \cap R = \emptyset$ satisfies, for every $r' \in \{1, \dots, \min(r, q)\}$,
+  \begin{equation}
+  \label{eq:proj_collision}
+    \mathrm{s0\_slice} \le
+    \begin{cases}
+      \dfrac{\bigl(N_1(S_0)(q - r') + \binom{r'}{2} M_{\mathrm{tan}}\bigr)(q - 1)}{q(q^3 - 1)} & (d_0 = 2), \\[2.0ex]
+      \dfrac{q - 1}{q(q^{d_0 + 1} - 1)}\Bigl[N_1(S_0)\bigl(q^{d_0 - 1} - r' q^{d_0 - 2} + \binom{r'}{2} q^{d_0 - 3}\bigr) \\
+      \qquad\qquad\qquad\quad\; +\, \binom{r'}{2} M_{\mathrm{tan}}(q^{d_0 - 2} - q^{d_0 - 3})\Bigr] & (d_0 \ge 3).
+    \end{cases}
+  \end{equation}
+  In particular, at $(q, m_\ell, m, r, d_0) = (5, 5, 4, 3, 2)$ this cuts $\mathrm{s0\_slice}$ from $\frac{72}{155}$ to $\frac{51}{155}$ ($-29.2\%$) and lifts $\mathrm{drop}_{\mathrm{free}}(5, 8, 2)$ from $\frac{28}{155}$ to $\frac{34}{155}$ ($+21.4\%$).
+  \item \emph{(Hesse non-embeddability and pigeonhole $n_4 = 1$ obstruction)} Let $K$ be any field with $\mathrm{char}(K) \neq 2$ and $-3 \notin (K^*)^2$ (in particular $K = \F_5$, where $-3 \equiv 2 \notin (\F_5^*)^2$, or $K = \R$). Then $\AG(2, 3)$ does not embed as a collinearity-preserving $9$-subset of $\AG(2, K)$: any affine-frame realization forces $Q(a, x, y) = 0$ with $(a - 1) x \neq 0$, contradicting the universal commutative-ring identity
+  \begin{equation}
+  \label{eq:hesse_ring}
+    4\,Q(a, x, y) \;=\; \bigl(2 a y + (a + 1) x - 2 a\bigr)^2 + 3\,\bigl((a - 1) x\bigr)^2.
+  \end{equation}
+  Combined with the incidence identity $n_1 + 3 n_0 + n_4 = 18$ and a pigeonhole obstruction forbidding $(n_0, n_4) = (0, 1)$, every line-free $9$-subset $S \subseteq \AG(2, 5)$ satisfies $N_1(S) \le 16$, lifting $\mathrm{drop}_{\mathrm{free}}(5, 9, 2)$ from $\frac{34}{155}$ to $\frac{38}{155}$ ($+11.8\%$).
+  \item \emph{($2$-Parallel-Plane Dichotomy and exhaustive linear $(t, z)$-duals in $\AG(3, q)$)} Let $S \subseteq \AG(3, q)$ be a non-planar line-free $2q$-subset for $q \in \{4, 5\}$. Either $S$ is not contained in any union of two parallel $2$-planes---in which case every parallel class contains at most $q - 3$ empty planes, forcing $N_0 \ge 5, p_1 \le \frac{16}{31}$ at $(5, 10)$ and $N_0 \ge 3, p_1 \le \frac{61}{126}$ at $(4, 8)$ via Greedy-Matching JBS---or $S = S_1 \cup S_2 \subseteq \Pi_1 \cup \Pi_2$ for two parallel $2$-planes $\Pi_1 \parallel \Pi_2$, in which case explicit $1$-line linear $(t, z)$-duals across all splits $(k_1, k_2)$ prove $N_1(S) \le 80$ at $(5, 10)$ ($p_1 \le \frac{80}{155} = \frac{16}{31}$) and $N_1(S) \le 40 < \frac{122}{3}$ at $(4, 8)$ ($p_1 \le \frac{40}{84} < \frac{61}{126}$). Consequently $\mathrm{drop}_{\mathrm{free}}(5, 10, 2)$ rises from $\frac{34}{155}$ to $\frac{44}{155}$ ($+29.4\%$) and $\mathrm{drop}_{\mathrm{free}}(4, 8, 2)$ rises from $\frac{47}{252}$ to $\frac{67}{252}$ ($+42.6\%$).
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[Exactness for $(q, d) = (5, 2)$, Universal $\frac{1}{6 q^2}$ Across All $q \ge 3, d \ge 2$, and $\frac{2}{3 q^2}$ for All $q \ge 5$]
+\label{thm:frontier}
+Combining Theorem~\ref{thm:stability} ($\eta_0 = \frac{328}{1000}$ on $\F_5^n$, all $d \ge 2$), the $\eta_0 = \frac{222}{1000}$ stability theorem on $\F_4^n$~\cite{ErikssonQ45_2026}, and Theorem~\ref{thm:cliffs} with multi-piece PZ-weighted concave quadratic duals establishes:
+\begin{align}
+  \lambda^*_5(2, 1) &\;=\; c_5(2, 0) \;=\; \frac{4}{5} - \frac{4}{5 \cdot 5^2} \;=\; \frac{96}{125} \qquad \textnormal{(EXACT!)}, \label{eq:q5_d2_exact}\\
+  \sup_{d \ge 3} \lambda^*_5(d, 1) &\;\le\; \frac{4}{5} - \frac{2}{3 \cdot 5^2} \;=\; \frac{11}{15}, \label{eq:q5_d3}\\
+  \lambda^*_4(2, 1) &\;\le\; \frac{3}{4} - \frac{1}{6 \cdot 4^2} \;=\; \frac{71}{96}, \label{eq:q4_d2}\\
+  \sup_{d \ge 3} \lambda^*_4(d, 1) &\;\le\; \frac{3}{4} - \frac{19}{80 \cdot 4^2} \;=\; \frac{941}{1280}. \label{eq:q4_d3}
+\end{align}
+Consequently:
+\begin{enumerate}[label=\textnormal{(\alph*)},leftmargin=2em,itemsep=1pt]
+  \item \emph{(Exactness at $d = 2$ for all $q \ge 5$)} $\lambda^*_q(2, 1) = c_q(2, 0) = (1 - q^{-1})(1 - q^{-2})$ holds for \emph{every} prime power $q \ge 5$ ($46$ of the $48$ prime powers in $[3, 151]$, leaving only $q \in \{3, 4\}$ open at $d = 2$).
+  \item \emph{($\frac{2}{3 q^2}$ barrier broken for all $q \ge 5, d \ge 2$)} Every prime power $q \ge 5$ and every $d \ge 2$ obeys $\lambda^*_q(d, 1) \le 1 - \frac{1}{q} - \frac{2}{3 q^2}$.
+  \item \emph{(Zero-exception universal $\frac{1}{6 q^2}$ bound)} Every prime power $q \ge 3$ and every $d \ge 2$ obeys
+  \[
+    \lambda^*_q(d, 1) \le 1 - \frac{1}{q} - \frac{1}{6 q^2},
+  \]
+  and every prime power $q \ge 4$ and $d \ge 3$ obeys $\lambda^*_q(d, 1) \le 1 - \frac{1}{q} - \frac{19}{80 q^2}$.
+\end{enumerate}
+\end{theorem}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig_exact_q5_d2.pdf}
+  \caption{Summary of Cycle~53 breakthroughs: (a) global finite-$n$ stability on $\F_5^n$ at $\eta_0 = \frac{328}{1000}$ ($d \ge 2$), showing the $c = d$ Cantelli+$H(v)$ bound, $c = d + 1$ $K = 4$ pair-hit bound, and $c = d + 1$ non-transverse $H(v)$ bound all strictly below $c_5^{\mathrm{lb}} = 0.7603$; (b) Cycle~52 to Cycle~53 frontier surge, with $(q, d) = (5, 2)$ reaching $100\%$ exactness ($\frac{4}{5}$ normalized gap); (c) zero-exception universal constant progression $\frac{1}{19} \to \frac{1}{12} \to \frac{1}{9} \to \frac{1}{7} \to \frac{1}{6}$ across all $q \ge 3, d \ge 2$, alongside the $46/48$ $d = 2$ exactness census in $[3, 151]$.}
+  \label{fig:overview}
+\end{figure}
+
+% ============================================================================
+\section{Proof of Theorem~\ref{thm:stability}: Global Finite-\texorpdfstring{$n$}{n} Stability on \texorpdfstring{$\F_5^n$}{F5n} at \texorpdfstring{$\eta_0 = \frac{328}{1000}$}{eta0 = 328/1000}}
+\label{sec:stability}
+
+Let $n \ge d \ge 2$ and let $A \subseteq \F_5^n$ satisfy $\lambda^*_5(n, d, 1, A) \ge p_1(n, d)$ and $\mu_{\mathrm{line}}(A) \ge \frac{672}{1000}\alpha^2$. By~\cite[Lemma~1(i)]{ErikssonClosure2026}, $|B| \le \eta_0 |A|^2$ with $\eta_0 = \frac{328}{1000}$. Applying the exact sharp constant $C_5 = \frac{5}{8}$~\cite[Theorem~1(A)]{ErikssonQ45_2026}, every $v \in \F_5^n \setminus \{0\}$ obeys
+\[
+  p_{\mathrm{tr}}(v)\bigl(1 - p_{\mathrm{tr}}(v)\bigr) \le \tilde{\eta} := \frac{5}{8} \cdot \frac{328}{1000} = \frac{41}{200} < \frac{2}{9}.
+\]
+Hence every $v \in \F_5^n$ lies in $[0, r_-] \cup [r_+, 1]$ where $r_\pm := r_\pm(\tilde{\eta}) = \frac{1 \pm \sqrt{9/50}}{2}$. Using the exact rational discriminant lower bound $\mathrm{disc}_{\mathrm{lb}} := \frac{4242}{10000}$ ($\mathrm{disc}_{\mathrm{lb}}^2 = 0.17994564 < 0.18 = \frac{9}{50}$), we obtain
+\[
+  r_+ > r_+^{\mathrm{lb}} := \frac{7121}{10000},
+  \qquad
+  r_- < r_-^{\mathrm{ub}} := \frac{2879}{10000},
+  \qquad
+  2 r_-^{\mathrm{ub}} < r_+^{\mathrm{lb}}.
+\]
+Because $p_{\mathrm{tr}}(v_1 + v_2) \ge p_{\mathrm{tr}}(v_1) + p_{\mathrm{tr}}(v_2) - 1$ and $2 r_+ - 1 = \sqrt{9/50} > r_-$, the set $W := \{v \in \F_5^n : p_{\mathrm{tr}}(v) \ge r_+\}$ is closed under addition and inversion, hence is an exact $\F_5$-vector subspace of $\F_5^n$ (since $5$ is prime).
+
+\subsection{Additive Energy, Dominant Coset Density, and Wrong-Codimension Elimination}
+
+Let $C_1, C_2, \dots, C_m$ be the $W$-cosets meeting $A$, ordered by $a_1 \ge a_2 \ge \dots \ge a_m > 0$ where $a_i := |A \cap C_i|$, with coset weights $w_i := a_i / |A|$, densities $\rho_i := a_i / |W| \in (0, 1]$, and total coset mass $M := |A| / |W| = \sum_{i=1}^m \rho_i$. By the standard additive-energy lower bound~\cite[Eq.~(3)]{ErikssonQ7_2026},
+\[
+  \sum_{i=1}^m a_i^2 \;=\; |A| \sum_{v \in W} p_{\mathrm{tr}}(v) \;\ge\; \sigma_0 |A|^2,
+  \qquad
+  \sigma_0 \;\ge\; \sigma_0^{\mathrm{lb}} := \frac{(1 - \eta_0)^2 - r_-^{\mathrm{ub}}}{1 - r_-^{\mathrm{ub}}} > \frac{2298}{10000},
+\]
+so $\sum_{i=1}^m \rho_i^2 \ge \sigma_0^{\mathrm{lb}} M^2$. Since $\sum_i \rho_i^2 \le \sum_i \rho_i = M$, we immediately have $M \le 1/\sigma_0^{\mathrm{lb}} < M_{\max} := \frac{109}{25} = 4.36$. Moreover, averaging $p_{\mathrm{tr}}(v)$ over $v \in W$ yields $\max_i \rho_i = \rho_1 \ge \frac{1}{|W|}\sum_{v \in W} p_{\mathrm{tr}}(v) \ge r_+ > r_+^{\mathrm{lb}}$ (see~\cite[Section~2.2]{ErikssonQ45_2026}). Also $p_1(n, d) > c_5(\infty, 0) > c_5^{\mathrm{lb}} := \frac{7603}{10000}$ for all $n \ge d \ge 1$.
+
+Let $c := \mathrm{codim}(W)$ ($|W| = 5^{n - c}$). We rule out every $c \neq d$ with zero $5^{-n}$ error:
+
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \emph{Case $c < d$:} Let $V = C_1 = x_1 + W$ be the dominant coset ($\rho_1 > r_+^{\mathrm{lb}}$) and $V_{\mathrm{out}} := V \setminus A$ ($|V_{\mathrm{out}}|/|V| = 1 - \rho_1 < r_-^{\mathrm{ub}}$). For a uniform $d$-flat $F \in \Aff_5(n, d)$: if $F \cap V \neq \emptyset$ then $\dim(F \cap V) \ge d - c \ge 1$, so $|F \cap V| \ge 5$, and $|F \cap A| = 1$ forces $|F \cap V_{\mathrm{out}}| \ge \frac{4}{5}|F \cap V|$; by Markov on $F \cap V$ (uniform on $V$ conditioned on $F \cap V \neq \emptyset$), $\Prob[|F \cap A| = 1 \mid F \cap V \neq \emptyset] \le \frac{5}{4} r_-^{\mathrm{ub}}$. Meanwhile, if $c = 0$ then $F \cap V \neq \emptyset$ always; if $1 \le c < d$, then $F \cap V = \emptyset$ forces $\pi(\mathrm{dir}(F))$ to lie inside one of the $\frac{5^c - 1}{4}$ hyperplanes $H \subset \F_5^c$, i.e., $\mathrm{dir}(F) \subseteq \pi^{-1}(H)$, which has exact finite-$n$ probability $\prod_{i=0}^{d-1}\frac{5^{n-1} - 5^i}{5^n - 5^i} < 5^{-d}$ per hyperplane. By the union bound,
+  \[
+    \Prob[F \cap V = \emptyset] \;<\; \frac{5^c - 1}{4 \cdot 5^d} \;<\; \frac{5^{d - 1}}{4 \cdot 5^d} \;=\; \frac{1}{20}.
+  \]
+  Hence $\Prob[|F \cap A| = 1] \le \frac{1}{20} + \frac{5}{4} r_-^{\mathrm{ub}} = \frac{3279}{8000} < c_5^{\mathrm{lb}}$ (Lean~4 Theorem~6).
+
+  \item \emph{Case $c \ge d + 2$:} By Markov on $X = |F \cap A|$, $\Prob[X = 1] \le \E[X] = \frac{|A|}{5^{n - d}} = \frac{M}{5^{c - d}} \le \frac{M}{25} \le \frac{1}{25 \sigma_0^{\mathrm{lb}}} < 0.175 < c_5^{\mathrm{lb}}$.
+
+  \item \emph{Case $c = d + 1$ ($K = 4$ Transverse Pair-Hit + Non-Transverse $H(v)$):} Partition $\Aff_5(n, d)$ into \emph{transverse} $d$-flats ($\mathrm{dir}(F) \cap W = \{0\}$) and \emph{non-transverse} $d$-flats ($\mathrm{dir}(F) \cap W \neq \{0\}$).
+  \begin{enumerate}[label=\textnormal{(\alph*)},leftmargin=1.6em,itemsep=1pt]
+    \item \emph{Non-transverse $d$-flats:} Fix any $d$-subspace $U$ with $U \cap W \neq \{0\}$, and pick $v \in U \cap W \setminus \{0\}$. If a translate $F = x + U$ satisfies $|F \cap A| = 1$ with unique point $a \in F \cap A$, then $a + v \in F \setminus A$, so $a \in H(v)$. Because each point $a \in \F_5^n$ lies in exactly $1$ of the $5^{n - d}$ parallel translates of $U$,
+    \[
+      \Prob\bigl[|F \cap A| = 1 \mid \mathrm{dir}(F) = U\bigr] \;\le\; \frac{|H(v)|}{5^{n - d}} \;=\; (1 - p_{\mathrm{tr}}(v))\,\frac{|A|}{5|W|} \;\le\; \frac{r_-^{\mathrm{ub}} M_{\max}}{5} < 0.2511 < c_5^{\mathrm{lb}}.
+    \]
+    \item \emph{Transverse $d$-flats:} For every transverse $d$-flat $F$, the quotient map $\pi : \F_5^n \to \F_5^n / W \cong \F_5^{d + 1}$ maps $F$ bijectively onto an affine hyperplane $\pi(F) \subset \F_5^{d + 1}$. Hence every coset intersection $X_i := |F \cap A_i|$ takes values strictly in $\{0, 1\}$. Set $K := 4$, $S := \sum_{i=1}^K X_i \in \{0, \dots, K\}$, and $R := \sum_{i > K} X_i \ge 0$ (so $X = S + R$). We have the exact deterministic indicator inequality (Lean~4 Theorem~5):
+    \begin{equation}
+    \label{eq:k_coset_ind}
+      \mathbf{1}[X = 1] \;\le\; X - \frac{S(S - 1)}{K - 1} \;=\; X - \frac{1}{K - 1}\sum_{1 \le i \neq j \le K} X_i X_j.
+    \end{equation}
+    (Indeed, if $S \in \{0, 1\}$ then $S(S - 1) = 0$ and $\mathbf{1}[X = 1] \le X$; if $2 \le S \le K$ then $\mathbf{1}[X = 1] = 0$ and $X - \frac{S(S - 1)}{K - 1} \ge S\frac{K - S}{K - 1} \ge 0$.)
+    Over a uniformly random transverse $d$-flat $F$, $\pi(F)$ is a uniform affine hyperplane of $\F_5^{d + 1}$: it contains a fixed coset $y_i$ with probability $\frac{1}{5}$ and two distinct cosets $y_i \neq y_j$ with probability $\frac{1}{5} \cdot \frac{5^d - 1}{5^{d + 1} - 1}$. Conditioned on $\pi(F) = H \ni y_i, y_j$, a transverse lift $\varphi : H \to \F_5^n$ with $\pi \circ \varphi = \mathrm{id}_H$ assigns $(\varphi(y_i), \varphi(y_j))$ uniformly and independently across $C_i \times C_j$ (extending $\{y_j - y_i\}$ to a basis of $\mathrm{dir}(H)$). Therefore, with zero $5^{-n}$ error for all $n \ge d + 1$ and $d \ge 2$ (using $5^{d + 1} \ge 125 > 101 \iff \frac{5^d - 1}{5(5^{d+1} - 1)} > \frac{24}{625}$, Lean~4 Theorem~5):
+    \[
+      \E[X \mid \text{trans}] = \frac{M}{5},
+      \qquad
+      \E[X_i X_j \mid \text{trans}] = \frac{5^d - 1}{5(5^{d + 1} - 1)}\,\rho_i \rho_j > \frac{24}{625}\,\rho_i \rho_j \quad (i \neq j).
+    \]
+    If $M \le M_{\mathrm{lo}} := \frac{19}{5} = 3.80$, then $\Prob[X = 1 \mid \text{trans}] \le \frac{M}{5} \le \frac{19}{25} = 0.76 < c_5^{\mathrm{lb}}$. If $M \in [\frac{19}{5}, \frac{109}{25}]$, let $S_4 := \sum_{i=1}^4 \rho_i \in (0, \min(4, M)]$. Since $\rho_i \le 1$ for $i \le 4$ and $\rho_i \le \rho_4 \le \frac{S_4}{4}$ for $i > 4$, additive energy gives
+    \[
+      \sigma_0^{\mathrm{lb}} M^2 \;\le\; \sum_{i \ge 1} \rho_i^2 \;\le\; S_4 + \frac{S_4}{4}(M - S_4) \;=\; S_4\Bigl(1 + \frac{M - S_4}{4}\Bigr),
+    \]
+    while $\sum_{1 \le i \neq j \le 4} \rho_i \rho_j = S_4^2 - \sum_{i=1}^4 \rho_i^2 \ge S_4(S_4 - 1)$. Taking expectation of~\eqref{eq:k_coset_ind} yields
+    \[
+      \Prob[X = 1 \mid \text{trans}] \;\le\; \frac{M}{5} - \frac{8}{625}\,S_4(S_4 - 1).
+    \]
+    Partitioning $[\frac{19}{5}, \frac{109}{25}]$ into $25$ uniform rational subintervals $[m_A, m_B]$, on each subinterval the function $g_{m_B}(S) := S(1 + \frac{m_B - S}{4})$ is strictly increasing on $[0, \min(4, m_B)]$ (since $2 + \frac{m_B}{2} \ge \min(4, m_B)$), so any rational $s_{\mathrm{lb}} > 1$ with $g_{m_B}(s_{\mathrm{lb}}) < \sigma_0^{\mathrm{lb}} m_A^2$ forces $S_4 > s_{\mathrm{lb}}$ and $\frac{m_B}{5} - \frac{8}{625} s_{\mathrm{lb}}(s_{\mathrm{lb}} - 1) < c_5^{\mathrm{lb}}$. All $25$ steps are certified in exact rational arithmetic (Lean~4 Theorem~6). Taking the convex combination over transverse and non-transverse $d$-flats gives $\lambda^*_5(n, d, 1, A) \le \max(\text{trans}, \text{non-trans}) < c_5^{\mathrm{lb}}$, eliminating $c = d + 1$.
+  \end{enumerate}
+\end{itemize}
+
+\subsection{Exact Codimension \texorpdfstring{$c = d$}{c = d}: \texorpdfstring{$1\text{D}$-$\mu$}{1D-mu} Cantelli--\texorpdfstring{$H(v)$}{H(v)} Elimination and \texorpdfstring{$L^1$}{L1} Stability}
+
+Now $\mathrm{codim}(W) = d$, so $|W| = 5^{n - d}$ and $\mu := |A|/|W| = M \in (\rho_1, 1/\sigma_0^{\mathrm{lb}}]$. Let $s := |A \setminus V|/|A| = 1 - w_1$. By the $3$-bucket coset balance inequality on $\F_5^n$~\cite[Section~2.2]{ErikssonQ45_2026}, $q_5(s) := \frac{5}{2} s^2 - 2 s + \eta_0 \ge 0$. Since $q_5(\frac{232}{1000}) < 0$ and $q_5(\frac{568}{1000}) < 0$ (Lean~4 Theorem~7), either $s < \frac{232}{1000}$ or $s > \frac{568}{1000}$.
+
+Suppose for contradiction that $s > s_{\mathrm{hi}}^{\mathrm{lb}} := \frac{568}{1000}$, so $w_1 = 1 - s < \frac{432}{1000}$ and hence $\mu = \frac{\rho_1}{w_1} > \mu_{\min} := \frac{r_+^{\mathrm{lb}}}{432/1000} > 1.648$. Partition $\Aff_5(n, d)$ into transverse and non-transverse $d$-flats:
+\begin{enumerate}[label=\textnormal{(\arabic*)},leftmargin=1.8em,itemsep=1pt]
+  \item \emph{Exact transverse fraction:} Counting ordered bases $(u_1, \dots, u_d)$ of $\mathrm{dir}(F)$ transverse to $W$ ($\mathrm{codim}(W) = d$) gives, for every finite $n \ge d$,
+  \[
+    p_{\mathrm{trans}}(n, d) \;=\; \prod_{i=0}^{d - 1} \frac{5^n - 5^{n - d + i}}{5^n - 5^i} \;=\; \prod_{i=0}^{d - 1} \frac{1 - 5^{-(d - i)}}{1 - 5^{-(n - i)}} \;\ge\; \prod_{k=1}^d (1 - 5^{-k}) \;=\; c_5(d, 0) \;>\; c_5^{\mathrm{lb}}.
+  \]
+  \item \emph{Transverse $1\text{D}$-$\mu$ Cantelli bound:} Every transverse $d$-flat meets \emph{every} $W$-coset $C_i$ in exactly $1$ point, with pairwise independent uniform intersections across $C_i \times C_j$ ($i \neq j$). Therefore $X = \sum_i X_i$ satisfies $\E[X \mid \text{trans}] = \sum_i \rho_i = \mu > 1$ and
+  \[
+    \mathrm{Var}(X \mid \text{trans}) \;=\; \sum_i \rho_i(1 - \rho_i) \;=\; \mu - \sum_i \rho_i^2 \;\le\; \mu - \sigma_0^{\mathrm{lb}} \mu^2.
+  \]
+  By Cantelli's inequality applied to $Y := \mu - X$,
+  \[
+    \Prob[X = 1 \mid \text{trans}] \;\le\; \Prob[X \le 1 \mid \text{trans}] \;\le\; \frac{v(\mu)}{v(\mu) + (\mu - 1)^2},
+    \qquad
+    v(\mu) := \mu - \sigma_0^{\mathrm{lb}} \mu^2 > 0.
+  \]
+  \item \emph{Non-transverse $H(v)$ bound:} Exactly as in $c = d + 1$, for every direction $U$ with $U \cap W \neq \{0\}$ picking $v \in U \cap W \setminus \{0\}$ yields $\Prob[X = 1 \mid \mathrm{dir}(F) = U] \le \min\bigl(1, \frac{|H(v)|}{5^{n - d}}\bigr) \le \min(1, r_-^{\mathrm{ub}} \mu)$.
+\end{enumerate}
+Since $p_{\mathrm{trans}}(n, d) > c_5^{\mathrm{lb}}$, the convex combination $p_{\mathrm{trans}} \cdot \mathrm{cant}(\mu) + (1 - p_{\mathrm{trans}}) \cdot \mathrm{nt}(\mu)$ is bounded above by $\max\bigl(\mathrm{cant}(\mu),\ c_5^{\mathrm{lb}} \mathrm{cant}(\mu) + (1 - c_5^{\mathrm{lb}}) \mathrm{nt}(\mu)\bigr)$. Partitioning $[\mu_{\min}, M_{\max}]$ into $20$ uniform rational subintervals $[u_A, u_B]$ and bounding $v(\mu)$ by the exact concave maximum over $[u_A, u_B]$ (endpoints plus vertex $\frac{1}{2\sigma_0^{\mathrm{lb}}}$ when interior), both $\mathrm{cant}$ and $c_5^{\mathrm{lb}} \mathrm{cant} + (1 - c_5^{\mathrm{lb}}) \mathrm{nt}$ are strictly below $c_5^{\mathrm{lb}}$ on all $20$ subintervals (Lean~4 Theorem~7), contradicting $\lambda^*_5(n, d, 1, A) \ge p_1(n, d) > c_5^{\mathrm{lb}}$.
+
+Thus $s < s_{\mathrm{lo}}^{\mathrm{ub}} := \frac{232}{1000}$, giving
+\begin{align*}
+  \Delta_1(A, V)
+  &= \frac{|V \setminus A| + |A \setminus V|}{|V|}
+   = 1 - \rho_1 \frac{1 - 2 s}{1 - s} \\
+  &< 1 - \frac{7121}{10000} \cdot \frac{536}{768}
+   = \frac{482893}{960000} < \frac{504}{1000} < \frac{3}{2}(2 c_5^{\mathrm{lb}} - 1).
+\end{align*}
+By the local $L^1$ stability theorem~\cite[Theorem~2]{ErikssonExact2026}, $A$ must be a codimension-$d$ affine subspace with $\lambda^*_5(n, d, 1, A) = p_1(n, d)$. \qed
+
+% ============================================================================
+\section{Proof of Theorem~\ref{thm:cliffs}: Three Pure-Algebraic Non-Line Cliff Engines}
+\label{sec:cliffs}
+
+\subsection{Proof of Theorem~\ref{thm:cliffs}(i): Projective Tangent-Collision Slice Theorem}
+
+Let $S_0 = S \cap \Pi_0$ ($|S_0| = m_\ell \ge m + 1$) have tangent line family $\mathcal{T}_1$ ($|\mathcal{T}_1| = N_1(S_0)$) inside the $2$-plane $\Pi_0$, and let $R = S \setminus \Pi_0$ ($|R| = r \ge 1$). We first bound the number of projective tangent closures $\overline{T}$ ($T \in \mathcal{T}_1$) passing through any point $p \in \overline{\Pi_0}$:
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt]
+  \item If $p \in S_0$: each line in $\Pi_0$ through $p$ contains at most $m - 1$ points of $S_0 \setminus \{p\}$. Since $|S_0 \setminus \{p\}| = m_\ell - 1 \ge m > m - 1$, at least $2$ lines through $p$ in $\Pi_0$ are secants of $S_0$, leaving at most $(q + 1) - 2 = q - 1$ tangents of $\mathcal{T}_1$ through $p$.
+  \item If $p \in \overline{\Pi_0} \setminus S_0$: distinct tangents $T, T' \in \mathcal{T}_1$ through $p$ meet $S_0$ in disjoint singletons, so at most $\min(q + 1, |S_0|) = \min(q + 1, m_\ell)$ tangents of $\mathcal{T}_1$ pass through $p$.
+\end{itemize}
+In all cases, every $p \in \overline{\Pi_0}$ lies on at most $M_{\mathrm{tan}} := \min(q + 1, \max(m_\ell, q - 1))$ closures $\overline{T}$.
+
+Fix any $r' \in \{1, \dots, \min(r, q)\}$ and pick $R' \subseteq R$ with $|R'| = r'$. For each $T \in \mathcal{T}_1$, let $\mathcal{H}(T)$ be the family of affine $d_0$-flats $H \subseteq \AG(d_0 + 1, q)$ satisfying $H \cap \Pi_0 = T$:
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt]
+  \item When $d_0 = 2$: $|\mathcal{H}(T)| = q$ (the $q$ planes through $T$ other than $\Pi_0$). Each $x \in R'$ lies in a unique $H_x = \mathrm{span}(T, x) \in \mathcal{H}(T)$, and $H_x = H_y$ ($x \neq y \in R'$) if and only if the projective intersection point $p_{xy} := \overline{xy} \cap \overline{\Pi_0}$ lies on $\overline{T}$. By second-order Bonferroni on $\{H_x : x \in R'\}$, the number of planes in $\mathcal{H}(T)$ avoiding $R'$ is at most $q - r' + \sum_{\{x, y\} \subseteq R'} \mathbf{1}[p_{xy} \in \overline{T}]$. Summing over $T \in \mathcal{T}_1$ and applying the cap $M_{\mathrm{tan}}$ to each $p_{xy}$ yields at most $N_1(S_0)(q - r') + \binom{r'}{2} M_{\mathrm{tan}}$ surviving $2$-flats out of $\frac{q(q^3 - 1)}{q - 1}$.
+  \item When $d_0 \ge 3$: Quotienting by $\mathrm{dir}(T)$, $|\mathcal{H}(T)| = \frac{q^{d_0} - 1}{q - 1} - \frac{q^{d_0 - 1} - 1}{q - 1} = q^{d_0 - 1}$. Each $x \in R'$ lies in exactly $q^{d_0 - 2}$ hyperplanes of $\mathcal{H}(T)$. For each pair $\{x, y\} \subseteq R'$, if $p_{xy} \in \overline{T}$ then $\mathrm{span}(T, x, y) = \mathrm{span}(T, x)$ lies in $q^{d_0 - 2}$ hyperplanes of $\mathcal{H}(T)$; if $p_{xy} \in \overline{\Pi_0} \setminus \overline{T}$ then $\mathrm{span}(T, x, y) \supseteq \Pi_0$ lies in $0$ hyperplanes of $\mathcal{H}(T)$; and if $\overline{xy}$ is skew to $\overline{\Pi_0}$ then $\mathrm{span}(T, x, y)$ has dimension $3$ and meets $\Pi_0$ in $T$, hence lies in $q^{d_0 - 3}$ hyperplanes of $\mathcal{H}(T)$. Thus every pair $\{x, y\}$ lies in at most $q^{d_0 - 3} + (q^{d_0 - 2} - q^{d_0 - 3})\mathbf{1}[p_{xy} \in \overline{T}]$ hyperplanes of $\mathcal{H}(T)$. Second-order Bonferroni and summing over $T \in \mathcal{T}_1$ yield~\eqref{eq:proj_collision}. \qed
+\end{itemize}
+
+\subsection{Proof of Theorem~\ref{thm:cliffs}(ii): Hesse Non-Embeddability and \texorpdfstring{$n_4 = 1$}{n4 = 1} Obstruction}
+
+Let $S \subseteq \AG(2, 5)$ be a line-free $9$-subset ($m(S) \le 4$), with $n_i$ denoting the number of affine lines of $\AG(2, 5)$ meeting $S$ in $i$ points ($0 \le i \le 4$). The three incidence equations $\sum_{i=0}^4 n_i = 30$, $\sum_{i=1}^4 i\,n_i = 54$, and $\sum_{i=2}^4 i(i - 1) n_i = 72$ satisfy the exact linear combination
+\[
+  n_1 + 3 n_0 + n_4 \;=\; \frac{1}{2}\sum_{i=0}^4 (i - 2)(i - 3)\,n_i \;=\; 18
+\]
+(Lean~4 Theorem~9). If $n_0 \ge 1$ or $n_4 \ge 2$, then $n_1 = 18 - 3 n_0 - n_4 \le 16$ immediately. Only two cases remain:
+
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+  \item \emph{Case $(n_0, n_4) = (0, 1)$:} Solving the incidence equations forces $n_1 = 17$, $n_2 = 3$, and $n_3 = 9$. Let $L_0$ be the unique $4$-line ($|S \cap L_0| = 4$) and let $R := S \setminus L_0$ ($|R| = 5$). Each of the $9$ trisecants is either contained in $R$ (absorbing $3$ of the $\binom{5}{2} = 10$ pairs in $R$; let there be $a$ such lines) or meets $S \cap L_0$ in $1$ point and $R$ in $2$ points (absorbing $1$ pair in $R$; let there be $b$ such lines). Then $a + b = 9$ and $3 a + b \le 10$, forcing $a = 0$ and $b = 9$ (Lean~4 Theorem~9). By the pigeonhole principle, some $x \in S \cap L_0$ lies on at least $\lceil 9/4 \rceil = 3$ of these $9$ trisecants. Since $3 \cdot 2 = 6 > 5 = |R|$, two of these trisecants through $x$ would share a second point in $R$, making them identical---contradiction!
+  \item \emph{Case $(n_0, n_4) = (0, 0)$:} Now $m(S) = 3$, $n_1 = 18$, $n_2 = 0$, and $n_3 = 12$: every pair of points of $S$ lies on a unique trisecant, so $S$ with its $12$ trisecants is a realization of the Hesse affine plane $\AG(2, 3)$ inside $\AG(2, K)$ ($K = \F_5$). Label the $9$ points as $P_{ij}$ ($i, j \in \F_3$). Applying an affine transformation of $\AG(2, K)$, place the non-collinear basis $P_{00} = (0, 0)$, $P_{10} = (1, 0)$, $P_{01} = (0, 1)$, so $P_{20} = (a, 0)$ ($a \notin \{0, 1\}$), $P_{02} = (0, b)$ ($b \notin \{0, 1\}$), and $P_{11} = (x, y)$ with $x \neq 0, y \neq 0, x + y \neq 1$.
+  Collinearity of $\{P_{20}, P_{02}, P_{11}\}$ gives $a b - a y - b x = 0$; since $a \neq 0$ and $y \neq 0$, $a - x \neq 0$ and $b = \frac{a y}{a - x}$. The three remaining points are uniquely forced as affine intersections:
+  \begin{align*}
+    P_{21} &= \overline{P_{01} P_{11}} \cap \overline{P_{10} P_{02}} = \Bigl(\frac{x(b - 1)}{b x + y - 1},\ \frac{b(x + y - 1)}{b x + y - 1}\Bigr), \\
+    P_{12} &= \overline{P_{10} P_{11}} \cap \overline{P_{20} P_{01}} = \Bigl(\frac{a(x + y - 1)}{a y + x - 1},\ \frac{y(a - 1)}{a y + x - 1}\Bigr),
+  \end{align*}
+  with $b x + y - 1 \neq 0$ and $a y + x - 1 \neq 0$ because $P_{21}, P_{12}$ are affine points. Substituting $b = \frac{a y}{a - x}$ into the collinearity determinant $\det(P_{00}, P_{12}, P_{21}) = 0$ yields
+  \[
+    \frac{y\,Q(a, x, y)}{(a y + x - 1)(a x y + a y - a - x y + x)} \;=\; 0,
+  \]
+  where $a x y + a y - a - x y + x = (a - x)(b x + y - 1) \neq 0$ and
+  \[
+    Q(a, x, y) := a^2 y^2 + a(a + 1) x y - 2 a^2 y + (a^2 - a + 1) x^2 - a(a + 1) x + a^2.
+  \]
+  Since $y \neq 0$, we obtain $Q(a, x, y) = 0$. By the universal commutative-ring identity~\eqref{eq:hesse_ring} (Lean~4 Theorem~8),
+  \[
+    0 \;=\; 4 Q(a, x, y) \;=\; \bigl(2 a y + (a + 1) x - 2 a\bigr)^2 + 3\,\bigl((a - 1) x\bigr)^2.
+  \]
+  Since $\mathrm{char}(K) \neq 2$ and $(a - 1) x \neq 0$, dividing by $((a - 1) x)^2$ forces $-3 \in (K^*)^2$, impossible in $\F_5$ (where $-3 \equiv 2 \notin \{0, 1, 4\}$) and in $\R$.
+\end{itemize}
+Hence $N_1(S) \le 16$ for every line-free $9$-subset $S \subseteq \AG(2, 5)$, immediately lifting $\mathrm{drop}_{\mathrm{free}}(5, 9, 2)$ from $\frac{34}{155}$ to $\frac{38}{155}$. \qed
+
+\subsection{Proof of Theorem~\ref{thm:cliffs}(iii): \texorpdfstring{$2$}{2}-Parallel-Plane Dichotomy and Linear \texorpdfstring{$(t, z)$}{(t, z)}-Duals}
+
+Let $S \subseteq \AG(3, q)$ be a non-planar line-free $2q$-subset ($q \in \{4, 5\}$).
+\begin{enumerate}[label=\textnormal{(\arabic*)},leftmargin=1.8em,itemsep=2pt]
+  \item \emph{Branch~1 ($S$ is not contained in two parallel $2$-planes):} Every parallel class of $q$ planes in $\AG(3, q)$ has at least $3$ non-empty planes, hence at most $q - 3$ empty planes. Applying Greedy-Matching JBS~\cite[Theorem~2(ii)]{ErikssonQ45_2026} with parallel-class cap $M = q - 3$ forces $\max(\lceil N_0 / 2\rceil, \min(N_0, q - 3)) \ge 3 q - 2 - 2 q = q - 2$: at $q = 5$ this boosts $N_0 \ge 5$ and $p_1 \le \frac{16}{31} = \frac{80}{155}$; at $q = 4$ this boosts $N_0 \ge 3$ and $p_1 \le \frac{61}{126} = \frac{122}{252}$ (Lean~4 Theorems~10--11).
+  \item \emph{Branch~2 ($S = S_1 \cup S_2 \subseteq \Pi_1 \cup \Pi_2$ for two parallel $2$-planes $\Pi_1 \parallel \Pi_2$, $|S_1| = k_1 \ge |S_2| = k_2 \ge 1$, $k_1 + k_2 = 2q$):} Because $S$ is line-free, each $S_j \subseteq \Pi_j \cong \AG(2, q)$ is line-free ($1 \le k_j \le 2q - 1$). Every $2$-plane $H \neq \Pi_1, \Pi_2$ meets $\Pi_1$ and $\Pi_2$ in a pair of parallel lines $(L_1, L_2)$ sharing one of the $q + 1$ line directions $d \in \{0, \dots, q\}$ of $\Pi_1 \parallel \Pi_2$. In direction $d$, let $t_j(d)$ and $z_j(d)$ be the numbers of $1$-point (tangent) and $0$-point (empty) lines of $S_j$ in $\Pi_j$. Because every pair $(L_1, L_2)$ of parallel lines in direction $d$ spans a unique $2$-plane $H \nparallel \Pi_1$, and $|H \cap S| = |L_1 \cap S_1| + |L_2 \cap S_2| = 1$ iff either $(|L_1 \cap S_1|, |L_2 \cap S_2|) = (1, 0)$ or $(0, 1)$, we have the exact formula
+  \begin{equation}
+  \label{eq:2plane_exact}
+    N_1(S) \;=\; \mathbf{1}[k_2 = 1] + \sum_{d=0}^q \bigl(t_1(d) z_2(d) + z_1(d) t_2(d)\bigr).
+  \end{equation}
+  For any line-free $k$-set in $\AG(2, q)$, every direction $d$ satisfies $t(d), z(d) \ge 0$, $t(d) + z(d) \le q$, $t(d) \le k$, $t(d) + 2 z(d) \ge 2 q - k$ (from $k \ge t + 2(q - t - z)$), and $(q - 2) t(d) + (q - 1) z(d) \le q(q - 1) - k$ (from $k \le t + (q - 1)(q - t - z)$), plus $(t, z) = (1, q - 1)$ if $k = 1$. Globally across all $q + 1$ directions, $\sum_d t(d) = n_1$ and $\sum_d z(d) = n_0$ obey the exact incidence bound
+  \[
+    \sum_{d=0}^q \bigl(t(d) + 3 z(d)\bigr) \;=\; n_1 + 3 n_0 \;\le\; B(q, k) := 3 q(q + 1) - 2(q + 1) k + \frac{k(k - 1)}{2}
+  \]
+  (with slack $\sum_{i \ge 4} \binom{i - 2}{2} n_i \ge 0$). Therefore, any rational triple $(c, a_1, a_2)$ with $a_1, a_2 \ge 0$ satisfying $t_1 z_2 + z_1 t_2 \le c + a_1(t_1 + 3 z_1) + a_2(t_2 + 3 z_2)$ for all valid pairs $(t_1, z_1) \in V(q, k_1)$ and $(t_2, z_2) \in V(q, k_2)$ yields $N_1(S) \le \mathbf{1}[k_2 = 1] + (q + 1) c + a_1 B(q, k_1) + a_2 B(q, k_2)$. Table~\ref{tab:2plane_duals} lists all $5 + 4 = 9$ exact linear duals, every one verified exhaustively inside the Lean~4 kernel (Theorems~10--11). \qed
+\end{enumerate}
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{6pt}
+\caption{Exhaustive $1$-line linear $(t, z)$-duals certifying $N_1(S) \le 80$ in $\AG(3, 5)$ ($k = 10$) and $N_1(S) \le 40 < \frac{122}{3}$ in $\AG(3, 4)$ ($k = 8$) for every $2$-parallel-plane line-free $2q$-subset (Lean~4 Theorems~10--11).}
+\label{tab:2plane_duals}
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+$q$ & Split $(k_1, k_2)$ & $(B_1, B_2)$ & $c$ & $a_1$ & $a_2$ & Certified $N_1(S)$ Upper Bound \\
+\midrule
+$5$ & $(5, 5)$ & $(40, 40)$ & $-20$     & $5/2$ & $5/2$  & $80 \le 80$ \\
+$5$ & $(6, 4)$ & $(33, 48)$ & $-70/3$   & $4/3$ & $10/3$ & $64 \le 80$ \\
+$5$ & $(7, 3)$ & $(27, 57)$ & $-30$     & $1/2$ & $4$    & $123/2 = 61.5 \le 80$ \\
+$5$ & $(8, 2)$ & $(22, 67)$ & $-44$     & $3$   & $4$    & $70 \le 80$ \\
+$5$ & $(9, 1)$ & $(18, 78)$ & $12$      & $0$   & $0$    & $73 \le 80$ \\
+\midrule
+$4$ & $(4, 4)$ & $(26, 26)$ & $8$       & $0$   & $0$    & $40 < 122/3$ \\
+$4$ & $(5, 3)$ & $(20, 33)$ & $-18$     & $1$   & $3$    & $29 < 122/3$ \\
+$4$ & $(6, 2)$ & $(15, 41)$ & $-18$     & $0$   & $3$    & $33 < 122/3$ \\
+$4$ & $(7, 1)$ & $(11, 50)$ & $6$       & $0$   & $0$    & $31 < 122/3$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================================
+\section{Proof of Theorem~\ref{thm:frontier}: Multi-Piece Dual Certificates and Exactness for \texorpdfstring{$(q, d) = (5, 2)$}{(q, d) = (5, 2)}}
+\label{sec:frontier}
+
+Let $q \in \{4, 5\}$, $d_0 \in \{2, 3\}$ (with $d_0 = 2$ for $d = 2$ and $d_0 = 3$ representing all $d \ge 3$ by downward monotonicity in $d$,~\cite[Section~4]{ErikssonQ45_2026}), and let $\lambda := q^{d + 1}\alpha$ be the mean intersection size of $A$ with a uniform $(d + 1)$-flat (so the mean $d$-flat intersection is $\lambda / q$). For any target gap $\tau > 0$ and stability threshold $\eta_0$ ($\eta_0 = \frac{328}{1000}$ for $q = 5$ by Theorem~\ref{thm:stability}; $\eta_0 = \frac{222}{1000}$ for $q = 4$ by~\cite[Theorem~1(C)]{ErikssonQ45_2026}):
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt]
+  \item \emph{Low density ($\lambda \le \lambda_{\min} := q - 1 - q \tau$):} Markov on $d$-flats yields $\lambda^*_q(n, d, 1, A) \le \frac{\lambda}{q} \le 1 - \frac{1}{q} - \tau$.
+  \item \emph{High density ($\lambda \ge q + t$):} The Subcase~2b quadratic lower bound $F_{2b} - \mathrm{exc} > \tau$~\cite[Section~4.1]{ErikssonQ45_2026} (built from the minimum slope $a_q^{\mathrm{full}} = \min_{1 \le u \le q} \min(\mathrm{drop}_{\mathrm{free}}(q + u), \mathrm{drop}_{\mathrm{has}}(q + u)) / u$ scaled by $s_N / s_D \in (0, 1]$ with integer cutoff $u_{\mathrm{cut}} = \lfloor \mathrm{drop}_{\mathrm{jp}}(2q) / a_q \rfloor \ge q$) forces $\lambda^*_q(n, d, 1, A) < 1 - \frac{1}{q} - \tau$.
+  \item \emph{Intermediate density ($\lambda \in [\lambda_{\min}, q + t]$):} Partition $[\lambda_{\min}, q + t]$ into contiguous subintervals $[\lambda_A, \lambda_B]$ (three pieces for $q = 5$, four pieces for $q = 4$). On each piece, if $\mu_{\mathrm{line}}(A) \ge (1 - \eta_0)\alpha^2$, Theorem~\ref{thm:stability} (for $q = 5$) or~\cite[Theorem~1(C)]{ErikssonQ45_2026} (for $q = 4$) forces $A$ to be a codimension-$d$ affine subspace with $\lambda^*_q(n, d, 1, A) = p_1(n, d) \to c_q(d, 0) \le 1 - \frac{1}{q} - \tau$ (attaining exact equality at $q = 5, d = 2$, where $c_5(2, 0) = \frac{96}{125} = \frac{4}{5} - \frac{4}{125}$!). Otherwise $\mu_{\mathrm{line}}(A) < (1 - \eta_0)\alpha^2$, and the PZ-weighted concave quadratic dual~\cite[Section~4.2]{ErikssonQ45_2026} (using the Paley--Zygmund line-measure bound~\cite{PaleyZygmund1932}, the zero-error finite-$n$ bound on $\E[L_{\mathrm{full}}]$, the parabola peak bound above $K_0$, and strict concavity of $L(\lambda)$ on $[\lambda_A, \lambda_B]$, Lean~4 Theorems~13--17) forces $\lambda^*_q(n, d, 1, A) < 1 - \frac{1}{q} - \tau$ whenever both endpoints satisfy $L(\lambda_A), L(\lambda_B) > \tau$.
+\end{itemize}
+Table~\ref{tab:certs} records all four exact rational certificates, every inequality of which is verified directly inside the Lean~4 kernel with zero hardcoded drop tables (Lean~4 Theorems~18--19).
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\caption{Exact rational multi-piece dual certificates for Theorem~\ref{thm:frontier} (verified in Lean~4 Theorems~18--19 and \texttt{verify\_zero\_float.py}). All four regimes satisfy strict margins $> 1.0008\times$ at every endpoint and $> 1.05\times$ in Subcase~2b.}
+\label{tab:certs}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Regime ($\tau$, $\eta_0$, $s_N/s_D$) & Piece & $[\lambda_A, \lambda_B]$ & $c_0$ & $c_1$ & $c_2^-$ & $\gamma$ & Endpoint Ratio \\
+\midrule
+$q = 5, d = 2$ \textbf{EXACT} & P1 & $[96/25,\, 53/10]$ & $869/10000$ & $867/50000$ & $3/25000$ & $8887/50000$ & $2.44\times / 1.34\times$ \\
+$\tau = 4/125$, $\eta_0 = 328/1000$ & P2 & $[53/10,\, 59/10]$ & $-621/10000$ & $19/500$ & $1/2000$ & $311/2500$ & $1.016\times / 1.011\times$ \\
+$t = 8/5$, $s = 3/5$, 2b $1.052\times$ & P3 & $[59/10,\, 33/5]$ & $-191/500$ & $103/1250$ & $19/10000$ & $0$ & $1.20\times / 2.49\times$ \\
+\midrule
+$q = 5, d \ge 3$ ($\frac{2}{3 q^2}$) & P1 & $[58/15,\, 27/5]$ & $327/2500$ & $71/10000$ & $1/50000$ & $209/1250$ & $3.28\times / 1.48\times$ \\
+$\tau = 2/75$, $\eta_0 = 328/1000$ & P2 & $[27/5,\, 59/10]$ & $-18793/500000$ & $6439/250000$ & $111/500000$ & $44019/500000$ & $1.012\times / 1.012\times$ \\
+$t = 13/10$, $s = 4/5$, 2b $1.096\times$ & P3 & $[59/10,\, 63/10]$ & $-597/2500$ & $101/2000$ & $3/4000$ & $0$ & $1.24\times / 1.86\times$ \\
+\midrule
+$q = 4, d = 2$ ($\frac{1}{6 q^2}$) & P1 & $[71/24,\, 21/5]$ & $357/2000$ & $0$ & $1/1000000$ & $381/2000$ & $8.84\times / 1.63\times$ \\
+$\tau = 1/96$, $\eta_0 = 222/1000$ & P2 & $[21/5,\, 43/10]$ & $469/10000$ & $229/10000$ & $1/5000$ & $1481/10000$ & $1.35\times / 1.05\times$ \\
+$t = 11/10$, $s = 9/20$, 2b $1.429\times$ & P3 & $[43/10,\, 443/100]$ & $-38997/500000$ & $2319/50000$ & $181/250000$ & $13843/125000$ & $1.002\times / 1.002\times$ \\
+ & P4 & $[443/100,\, 51/10]$ & $-3591/20000$ & $1301/20000$ & $27/20000$ & $191/2500$ & $1.10\times / 2.59\times$ \\
+\midrule
+$q = 4, d \ge 3$ ($\frac{19}{80 q^2}$) & P1 & $[941/320,\, 21/5]$ & $463/2500$ & $0$ & $1/1000000$ & $941/5000$ & $6.67\times / 1.69\times$ \\
+$\tau = 19/1280$, $\eta_0 = 222/1000$ & P2 & $[21/5,\, 217/50]$ & $14/125$ & $63/5000$ & $1/10000$ & $821/5000$ & $1.58\times / 1.14\times$ \\
+$t = 9/10$, $s = 11/20$, 2b $1.199\times$ & P3 & $[217/50,\, 223/50]$ & $-43/800$ & $361/10000$ & $47/100000$ & $2199/25000$ & $1.001\times / 1.001\times$ \\
+ & P4 & $[223/50,\, 49/10]$ & $-51/200$ & $42/625$ & $7/5000$ & $0$ & $1.14\times / 2.74\times$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Finally, parts~(a)--(c) of Theorem~\ref{thm:frontier} follow directly from the exact rational hierarchy (Lean~4 Theorem~20):
+\begin{itemize}[leftmargin=1.6em,itemsep=1pt]
+  \item For $q \ge 7$, $\lambda^*_q(d, 1) = c_q(d, 0) \le 1 - \frac{1}{q} - \frac{q - 1}{q^3} \le 1 - \frac{1}{q} - \frac{6}{7 q^2}$~\cite{ErikssonQ7_2026}, and $\frac{6}{7} > \frac{4}{5} > \frac{2}{3} > \frac{19}{80} > \frac{1}{6}$.
+  \item For $q = 5$,~\eqref{eq:q5_d2_exact} settles $d = 2$ \emph{exactly} at $c_5(2, 0) = \frac{96}{125}$ (completing $46/48$ prime powers in $[3, 151]$ at $d = 2$, leaving only $\{3, 4\}$ open), and~\eqref{eq:q5_d3} certifies $\frac{2}{3 q^2}$ for all $d \ge 3$, establishing $\frac{2}{3 q^2}$ across all $q \ge 5, d \ge 2$.
+  \item For $q = 3$, $\lambda^*_3(d, 1) \le \frac{809}{1250} < \frac{2}{3} - \frac{1}{6 \cdot 9}$~\cite{ErikssonCoprime2026}; combined with~\eqref{eq:q4_d2}--\eqref{eq:q4_d3}, this yields $\lambda^*_q(d, 1) \le 1 - \frac{1}{q} - \frac{1}{6 q^2}$ for \emph{every} prime power $q \ge 3$ and \emph{every} $d \ge 2$. \qed
+\end{itemize}
+
+% ============================================================================
+\section{Formal Verification in Lean 4.31.0 and Dual Zero-Float Audit}
+\label{sec:verification}
+
+Every algebraic identity, finite rational stability grid, linear $(t, z)$-dual, kernel drop computation, multi-piece dual certificate, and universal hierarchy check is formalized in zero-dependency Lean~4.31.0 (library \texttt{FiniteFieldAffineStatsQ5D2}, with \texttt{0 Mathlib}, \texttt{0 sorry}, \texttt{0 warnings}, \texttt{0 Classical.choice}, \texttt{0 Lean.ofReduceBool}, and \texttt{0} hardcoded tables) and cross-checked by two AST-audited zero-float stdlib Python scripts (\texttt{verify\_zero\_float.py} with $5/5$ checks and \texttt{verify\_independent.py} with $4/4$ checks). Table~\ref{tab:lean_audit} lists the complete axiom audit of all $20$ formally verified theorems.
+
+\begin{table}[t]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4.0pt}
+\caption{Axiom audit (\texttt{\#print axioms}) of all $20$ constructive theorems in \texttt{MainTheorems.lean}: $8$ zero-axiom and $12$ using only \texttt{propext} and \texttt{Quot.sound} (zero \texttt{Classical.choice}, \texttt{sorryAx}, or \texttt{ofReduceBool}).}
+\label{tab:lean_audit}
+\begin{tabular}{@{}rll@{}}
+\toprule
+\# & Lean~4 Theorem Identifier & Audited Axioms \\
+\midrule
+1--4 & \texttt{BExpr.norm\_eval}, \texttt{bexpr\_nonneg\_of\_norm}, \texttt{norm\_evalR}, \texttt{bexpr\_nonneg\_of\_normR} & \texttt{[propext, Quot.sound]} \\
+5 & \texttt{thm1\_k\_coset\_pairhit\_identity} ($K$-coset indicator + $\frac{5^d-1}{5(5^{d+1}-1)} > \frac{24}{625}, \forall d \ge 2$) & \texttt{[propext, Quot.sound]} \\
+6 & \texttt{thm1\_p5\_eta\_328\_c\_d1\_25step\_grid\_verified} ($c \neq d$, 25-step grid at $\eta_0 = \frac{328}{1000}$) & \textbf{None (zero axioms)} \\
+7 & \texttt{thm1\_p5\_eta\_328\_c\_d\_cantelli\_hv\_20step\_and\_l1\_verified} (20-step grid + $\Delta_1$) & \textbf{None (zero axioms)} \\
+8 & \texttt{thm2\_hesse\_cyclotomic\_ring\_identity} ($4 Q = L^2 + 3 M^2$ over any \texttt{OrderedCommRing R}) & \texttt{[propext, Quot.sound]} \\
+9 & \texttt{thm2\_ag25\_k9\_pigeonhole\_and\_hesse\_n1\_le\_16\_verified} ($n_1 + 3 n_0 + n_4 = 18$, $n_4 \neq 1$) & \texttt{[propext, Quot.sound]} \\
+10 & \texttt{thm2\_2plane\_dichotomy\_ag35\_k10\_all\_splits\_verified} (all 5 splits $\le 80$ + JBS) & \textbf{None (zero axioms)} \\
+11 & \texttt{thm2\_2plane\_dichotomy\_ag34\_k8\_all\_splits\_verified} (all 4 splits $\le 40$ + JBS) & \textbf{None (zero axioms)} \\
+12 & \texttt{thm2\_projective\_collision\_slice\_and\_dropC53\_lifts\_verified} (kernel \texttt{dropC53} lifts) & \textbf{None (zero axioms)} \\
+13--17 & PZ quadratic, finite-$n$ $L_{\mathrm{full}}$, parabola peak, midpoint concavity, \texttt{drop\_jp} monotone & \texttt{[propext, Quot.sound]} \\
+18 & \texttt{thm3\_q5\_d2\_exact\_and\_d3\_two\_thirds\_verified} (\textbf{EXACT $(5, 2)$} + $q=5, d \ge 3$) & \textbf{None (zero axioms)} \\
+19 & \texttt{thm3\_q4\_d2\_one\_sixth\_and\_d3\_nineteen\_eightieths\_verified} ($q = 4$, $d = 2$ \& $d \ge 3$) & \textbf{None (zero axioms)} \\
+20 & \texttt{thm3\_d2\_46\_of\_48\_settled\_and\_universal\_one\_sixth\_verified} ($46/48$ census + $\frac{1}{6 q^2}$) & \textbf{None (zero axioms)} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}[Remaining Frontier]
+With $(q, d) = (5, 2)$ settled completely and exactly, the entire exact determination problem $\lambda^*_q(d, 1) = c_q(d, 0)$ for $d = 2$ now reduces to the two smallest prime powers $q \in \{3, 4\}$, while for $d \ge 3$ only $q \in \{3, 4, 5\}$ remain open (with $q = 5, d \ge 3$ already within $\frac{2}{3} / 0.80 = 83.3\%$ of $c_5(3, 0)$). Pushing $\F_4^n$ stability beyond the $\frac{2}{9}$ dilation-chain ceiling and resolving $q = 5, d \ge 3$ via higher-codimension non-line cliffs are natural next targets.
+\end{remark}
+
+{\raggedright
+\begin{thebibliography}{99}
+\bibitem{BoseBurton1966}
+R.~C. Bose and R.~C. Burton,
+\emph{A characterization of flat spaces in a finite geometry and the uniqueness of the Hamming and the MacDonald codes},
+J.~Combin.\ Theory \textbf{1} (1966), 96--104.
+
+\bibitem{PaleyZygmund1932}
+R.~E.~A.~C. Paley and A.~Zygmund,
+\emph{A note on analytic functions in the unit circle},
+Proc.\ Cambridge Philos.\ Soc.\ \textbf{28} (1932), 266--272.
+
+\bibitem{ErikssonExact2026}
+L.~Eriksson,
+\emph{Exact subspace statistics in $\F_q^n$},
+AIRR.SCIENCE (2026).
+
+\bibitem{ErikssonSharp2026}
+L.~Eriksson,
+\emph{Sharp flat-hitting bounds and stability in finite-field affine geometry},
+AIRR.SCIENCE (2026).
+
+\bibitem{ErikssonClosure2026}
+L.~Eriksson,
+\emph{Zero-error finite-$n$ line-measure closure and affine subspace stability},
+AIRR.SCIENCE (2026).
+
+\bibitem{ErikssonConic2026}
+L.~Eriksson,
+\emph{Conic and $k$-arc drop profiles for affine subspace statistics},
+AIRR.SCIENCE (2026).
+
+\bibitem{ErikssonFactor1_2026}
+L.~Eriksson,
+\emph{Factor-$1$ stability and exactness for affine $d$-flats},
+AIRR.SCIENCE (2026).
+
+\bibitem{ErikssonCoprime2026}
+L.~Eriksson,
+\emph{Exactness for $q \ge 29$ and sharp ternary affine-flat bounds $\lambda^*_3(d, 1) \le 809/1250$},
+AIRR.SCIENCE \texttt{ARR-2026-60ET47YATR841AN6} (2026).
+
+\bibitem{ErikssonQ13_2026}
+L.~Eriksson,
+\emph{Exactness of affine subspace statistics for all prime powers $q \ge 13$},
+AIRR.SCIENCE \texttt{ARR-2026-GZN4J52NM3R0Y13F} (2026).
+
+\bibitem{ErikssonQ9_2026}
+L.~Eriksson,
+\emph{Exactness of affine subspace statistics for all prime powers $q \ge 9$},
+AIRR.SCIENCE \texttt{ARR-2026-24QCX4CTBC8YFR2Z} (2026).
+
+\bibitem{ErikssonQ8_2026}
+L.~Eriksson,
+\emph{Cyclic dilation-chain rigidity and exactness for $q \ge 8$},
+AIRR.SCIENCE \texttt{ARR-2026-24QCX4CTBC8YFR2Z} (2026).
+
+\bibitem{ErikssonQ7_2026}
+L.~Eriksson,
+\emph{Sub-unit translation spectral gaps ($C_7 = 3/5$, $C_5 = 2/3$), additive-energy $3$-bucket stability, and exactness for all prime powers $q \ge 7$},
+AIRR.SCIENCE \texttt{ARR-2026-15RDBS4NMR8XE9M1} (2026).
+
+\bibitem{ErikssonQ45_2026}
+L.~Eriksson,
+\emph{Exact sharp translation spectral constant $C_5 = 5/8$, zero-square-root $\eta_0 = 3/10$ stability, full $2/9$-ceiling $\F_4^n$ stability, Fano \& Greedy-Matching JBS cliffs, breaking $1/(2 q^2)$ for all $q \ge 5$, and universal $1/(7 q^2)$ across all $q \ge 3, d \ge 2$},
+AIRR.SCIENCE \texttt{ARR-2026-0WQC52FR208JB90S} (2026).
+\end{thebibliography}
+}
+
+\end{document}

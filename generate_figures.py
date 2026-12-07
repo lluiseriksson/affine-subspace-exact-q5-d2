@@ -71,7 +71,7 @@ labels = [r"$q=5$" + "\n" + r"$d=2$", r"$q=5$" + "\n" + r"$d \geq 3$",
           r"$q=4$" + "\n" + r"$d=2$", r"$q=4$" + "\n" + r"$d \geq 3$"]
 c52_vals = [4 / 7, 13 / 24, 1 / 7, 3 / 13]
 c53_vals = [4 / 5, 2 / 3, 1 / 6, 19 / 80]
-exact_caps = [4 / 5, 4 / 5, 3 / 4, 3 / 4]
+exact_caps = [4 / 5, 596 / 625, 3 / 4, 237 / 256]
 
 x = np.arange(len(labels))
 w = 0.34
@@ -79,9 +79,10 @@ b1 = ax.bar(x - w / 2, c52_vals, width=w, color="#8fa8bf", edgecolor="#2b3a4a", 
 ax.bar(x[0] + w / 2, c53_vals[0], width=w, color="#1b7837", edgecolor="#1a1a1a", linewidth=0.8, label="Cycle 53 (EXACT)")
 ax.bar(x[1:] + w / 2, c53_vals[1:], width=w, color="#1f4e79", edgecolor="#1a1a1a", linewidth=0.8, label="Cycle 53 (new bound)")
 
-# Exact gap markers
+# Exact gap markers: c_q(d_0, 0) for d_0 in {2, 3}
 for idx, cap in enumerate(exact_caps):
-    ax.plot([idx - 0.38, idx + 0.38], [cap, cap], color="#444444", linestyle="--", linewidth=1.0)
+    ax.plot([idx - 0.38, idx + 0.38], [cap, cap], color="#444444", linestyle="--", linewidth=1.0,
+            label=r"$c_q(d_0, 0)$ exact gap" if idx == 0 else None)
 
 ax.axhline(2 / 3, color="#1f4e79", linestyle=":", linewidth=1.1, alpha=0.75)
 ax.text(3.38, 2 / 3 + 0.015, r"$2/3$", fontsize=8.2, color="#1f4e79", ha="right")
@@ -94,11 +95,11 @@ for idx, (val, tag) in enumerate(zip(c53_vals, top_tags)):
 
 ax.set_xticks(x)
 ax.set_xticklabels(labels)
-ax.set_ylim(0.0, 0.98)
+ax.set_ylim(0.0, 1.24)
 ax.set_ylabel(r"Normalized gap $q^2 \left(\frac{q-1}{q} - \lambda^*_q(d,1)\right)$")
 ax.set_title(r"(b) Exact $(5,2)$ settlement & $\{4,5\}$ surges")
 ax.grid(True, axis="y", linestyle=":", alpha=0.45)
-ax.legend(loc="upper right", frameon=True, framealpha=0.92, edgecolor="#cccccc")
+ax.legend(loc="upper center", ncol=2, frameon=True, framealpha=0.94, edgecolor="#cccccc", fontsize=6.9, columnspacing=0.9, handlelength=1.6)
 
 # ----------------------------------------------------------------------------
 # Panel (c): Zero-Exception Universal Progression (ALL q >= 3, d >= 2)

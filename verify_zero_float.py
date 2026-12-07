@@ -391,7 +391,7 @@ def check_2_theorem_2_hesse_collision_and_2plane() -> None:
         b = 9 - a
         if 3 * a + b <= 10:
             assert a == 0 and b == 9
-    assert ceil_div(9, 4) == 3 and 3 * 2 > 5  # pigeonhole forces shared point in R -> 2nd 4-line -> contradiction!
+    assert ceil_div(9, 4) == 3 and 3 * 2 > 5  # pigeonhole forces shared point in R -> identical trisecants -> contradiction!
     assert drop_c53(5, 9, 2, 2, 4) == Fraction(38, 155)  # up from 34/155 (+11.8%!)
 
     # (iii) Exhaustive 2-Parallel-Plane Dichotomy linear (t, z)-duals in AG(3, 5) (k=10) & AG(3, 4) (k=8):
@@ -516,6 +516,9 @@ def check_3_theorem_3_exact_q5_d2_and_universal_one_sixth() -> None:
         ],
     )
     assert Fraction(4, 5) - Fraction(4, 125) == Fraction(96, 125) == Fraction(4, 5) * Fraction(24, 25)
+    assert Fraction(4, 5) - Fraction(2, 75) == Fraction(58, 75)
+    assert Fraction(3, 4) - Fraction(1, 96) == Fraction(71, 96)
+    assert Fraction(3, 4) - Fraction(19, 1280) == Fraction(941, 1280)
 
     # 2. q = 5, ALL d >= 3: 2/(3 q^2) = 2/75 (+23.1% over Cycle 52 -> breaks 2/(3 q^2) across ALL q >= 5, d >= 2!)
     verify_full_cert_c53(

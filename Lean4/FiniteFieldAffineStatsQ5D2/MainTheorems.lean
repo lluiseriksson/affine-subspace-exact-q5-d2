@@ -1586,6 +1586,9 @@ theorem thm3_d2_46_of_48_settled_and_universal_one_sixth_verified :
     foldInc 5 151 (fun q acc => if isPrimePower q then acc + 1 else acc) 0 = 46 ∧
     isPrimePower 3 = true ∧ isPrimePower 4 = true ∧
     qEq (qSub ⟨4, 5⟩ ⟨4, 125⟩) (qMul ⟨4, 5⟩ ⟨24, 25⟩) = true ∧
+    qEq (qSub ⟨4, 5⟩ ⟨2, 75⟩) ⟨58, 75⟩ = true ∧
+    qEq (qSub ⟨3, 4⟩ ⟨1, 96⟩) ⟨71, 96⟩ = true ∧
+    qEq (qSub ⟨3, 4⟩ ⟨19, 1280⟩) ⟨941, 1280⟩ = true ∧
     809 * 3 * 6 * 9 < (2 * 6 * 9 - 3) * 1250 ∧
     1 * 80 < 19 * 6 ∧
     19 * 3 < 2 * 80 ∧
